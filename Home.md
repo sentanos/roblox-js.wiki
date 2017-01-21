@@ -1,25 +1,78 @@
-<div>
-  <h1> roblox-js </h1>
-    [![js-semistandard-style](https://img.shields.io/badge/code%20style-semistandard-brightgreen.svg?style=flat-square)](https://github.com/Flet/semistandard)
-    <br/>
-    [![NPM](https://nodei.co/npm/roblox-js.png)](http://npmjs.com/package/roblox-js)<br/>
-    *Execute ROBLOX website actions in node.js*
-</div><br/>
-  
-## About
+<div align="center">
+  <h2 align="right">roblox-js Wiki</h1>
+</div>
 
-Roblox-js is a node module that provides an interface for [ROBLOX](http://www.roblox.com) site actions, mostly for use with their HttpService feature.
+Welcome to the roblox-js Wiki, it's recommended you get started by understanding how the module functions which is covered on the [usage](https://github.com/sentanos/roblox-js/wiki/Usage) page. From there you can look at the API for the module's [main](https://github.com/sentanos/roblox-js/wiki/Main-Functions) functions and [utility](https://github.com/sentanos/roblox-js/wiki/Utility-Functions) functions.
 
-Most functions are related to group service but there are other general functions as well. The list of main functions is in the contents section, they all have detailed documentation.
+Here is the format for the API:
+### example function: name
+##### argument 1, argument 2/other argument 2[, optional argument 1, optional argument 2]
+Description. When calling functions without an options object and you come across a multi argument (argument 2 or other argument 2) `argument 2` will be used. The only way to get `other argument 2` is by using an options object and specifying the name.
 
-Many of the functions use simple caches in order to server requests faster. Cache time can be changed in settings.json. Cached items include XCSRF tokens and group roles: unless you change your group roles often the default cache settings should be fine. The cache works by saving request responses for a set amount of time (of course), but will refresh immediately if the item has expired. You may also set a time (or boolean) in which the item will serve an item based on the conditions above but silently refresh it if that has expired.
+**Arguments**
+- argument name (argument type)
+  - _structure (for objects)_
+  - index (index type)
 
-To use this with HttpService simply set up API's on your node server for accessing the functions, you can use the example server outlined in the below example server section as a base. A usable express server utilizing this module is available [here](https://github.com/sentanos/roblox-js-server) and includes a detailed tutorial for setup on a free host as well as Lua scripts for sending requests to the server from in-game.
+**Returns**
+(type)
+- _structure (for objects)_
 
-## Prerequisites
+_Cookie jars are always optional, if one isn't specified the function will automatically use the default global cookie jar._
 
-- [**node.js**](https://nodejs.org/en/download/current/)
+***
 
-## Installation
+As an example, here is the setRank API and usage of it:
 
-With node.js installed simply run: `npm install roblox-js`. That's it!
+### setRank
+##### group, target, rank/roleset/name[, jar]
+Promotes player with userId `target` in group with groupId `group` to rank `rank`, roleset `roleset`, or name `name`. One is required but not all, use `roleset` to speed up requests and `name` if there are ambiguous ranks (same rank number).
+
+**Arguments**
+- group (number)
+- target (number)
+- _either_ rank (number)
+- _or_ roleset (number)
+- _or_ name (string)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+- newRoleSetId (number)
+
+You can of course call the functions directly with arguments as so:
+```javascript
+rbx.setRank(18, 2470023, 10)
+.then(function (newRoleSetId) {
+  console.log('The new roleset is: ' + newRoleSetId)
+});
+```
+This will use the groupId `18` and promote the user with userId `2470023` to rank `10`. Although rank is the default if you only use arguments, rank can also be replaced by rank name or roleset ID if you use the options object. For example:
+```javascript
+var options = {
+  group: 18,
+  target: 2470023,
+  name: 'Initiate'
+}
+
+rbx.setRank(options)
+.then(function (newRoleSetId) {
+  console.log('The new roleset is: ' + newRoleSetId)
+});
+```
+
+You can then append the optional argument jar as either a direct argument or put it in the options object.
+```javascript
+var cookie = rbx.jar();
+var options = {
+  group: 18,
+  target: 2470023,
+  rank: 10,
+  jar: cookie
+}
+rbx.setRank(options)
+.then(function (newRoleSetId) {
+  console.log('The new roleset is: ' + newRoleSetId)
+});
+```
