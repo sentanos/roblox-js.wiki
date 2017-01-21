@@ -28,13 +28,13 @@ _or_
 var rbx = require('roblox-js');
 
 var options = {
-  group: 831895,
-  message: 'Check it out! I\'m using roblox-js.'
+  username: 'shedletsky',
+  password: 'hunter2'
 }
 
-rbx.shout(options)
+rbx.login(options)
 .then(function (info) {
-  console.log(`Shouted "${options.message}" in group ${options.group}`)
+  console.log('Logged in with ID ' + info.userId)
 })
 .catch(function (err) {
   console.error(err.stack);
@@ -81,4 +81,4 @@ rbx.settings.cache.XCSRF.expire = 60;
 rbx.options.init();
 ```
 
-An example of usage is available on the [roblox-js-server](#https://github.com/sentanos/roblox-js-server) repository.
+More examples of usage are available on the [roblox-js-server](#https://github.com/sentanos/roblox-js-server) repository.
