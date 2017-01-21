@@ -29,12 +29,12 @@ var rbx = require('roblox-js');
 
 var options = {
   group: 831895,
-  message: 'Check it out! I'm using roblox-js.'
+  message: 'Check it out! I\'m using roblox-js.'
 }
 
 rbx.shout(options)
 .then(function (info) {
-  console.log('`Shouted "${options.message}" in group ${options.group}`)
+  console.log(`Shouted "${options.message}" in group ${options.group}`)
 })
 .catch(function (err) {
   console.error(err.stack);
