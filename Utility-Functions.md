@@ -5,6 +5,7 @@
 - **Functions List**
   - [clearSession](#clearsession)
   - [generalRequest](#generalrequest)
+  - [getBlurb](#getblurb)
   - [getCurrentUser](#getcurrentuser)
   - [getGeneralToken](#getgeneraltoken)
   - [getHash](#gethash)
@@ -57,6 +58,21 @@ Gets the verification inputs from `url` and sends a post request with data from 
 - (object)
   - res (object)
   - body (String)
+
+[Back to the Top](#top)
+***
+
+### getBlurb
+##### userId
+Gets the `blurb` of the user with the ID `userId`.
+
+**Arguments**
+- userId (number)
+
+**Returns**
+
+(Promise)
+- blurb (string)
 
 [Back to the Top](#top)
 ***
