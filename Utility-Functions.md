@@ -89,6 +89,7 @@ Gets the current user logged into `jar` and returns an `option` if specified or 
 
 (Promise)
 - option (string) / options (object)
+  - `{"UserID":2470023,"UserName":"Froast","RobuxBalance":0,"TicketsBalance":0,"ThumbnailUrl":"http://t5.rbxcdn.com/60d4b74ae50199a7f887731cdf19d47a","IsAnyBuildersClubMember":false}`
 
 [Back to the Top](#top)
 ***
