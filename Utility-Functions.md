@@ -7,6 +7,7 @@
   - [generalRequest](#generalrequest)
   - [getBlurb](#getblurb)
   - [getCurrentUser](#getcurrentuser)
+  - [getForumError](#getforumerror)
   - [getGeneralToken](#getgeneraltoken)
   - [getHash](#gethash)
   - [getIdFromUsername](#getidfromusername)
@@ -90,6 +91,22 @@ Gets the current user logged into `jar` and returns an `option` if specified or 
 (Promise)
 - option (string) / options (object)
   - `{"UserID":2470023,"UserName":"Froast","RobuxBalance":0,"TicketsBalance":0,"ThumbnailUrl":"http://t5.rbxcdn.com/60d4b74ae50199a7f887731cdf19d47a","IsAnyBuildersClubMember":false}`
+
+[Back to the Top](#top)
+***
+
+### getForumError
+##### location[, append]
+Processes some forum-related 302 error and returns a corresponding message. The argument `append` is optional and describes the calling function.
+
+**Arguments**
+- location (string)
+- _optional_ append (string)
+
+**Returns**
+
+(Promise)
+- (Error)
 
 [Back to the Top](#top)
 ***
