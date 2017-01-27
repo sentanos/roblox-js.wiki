@@ -6,6 +6,7 @@
   - [buy](#buy)
   - [exile](#exile)
   - [forumPost](#forumpost)
+  - [getForumPost](#getforumpost)
   - [getPlayers](#getplayers)
   - [groupPayout](#grouppayout)
   - [handleJoinRequest](#handlejoinrequest)
@@ -80,6 +81,52 @@ Creates a new forum thread with subject `subject` and body `body` in the subforu
 
 (Promise)
 - postId (number)
+
+[Back to the Top](#top)
+***
+
+### getForumPost
+##### postId[, page]
+Gets replies to forum post with id `postId`. If `page` is specified it will get the specific page number or, if it is an array, all the pages in the array, otherwise it will get all pages of the forum post. If page is negative you can get the trailing pages of the forum post. For example, if a forum post has 10 pages total and you put -1 in page, only the posts from page 10 are returned. If you put -2, if would return page 9. You can put negative numbers in an array as well, sending [-1, -2] will return  (this is to make it easier to read the latest replies on a post).
+
+Posts come with the information `author` with both the userId and name of the poster, `date` which is a javascript Date object of the post date (which _has_ been converted to UTC), `postId` with the id of the reply, and `content` with the actual body of the post.
+
+If the post is actually a reply to a thread and not a thread itself, the function will automatically resolve the parent thread and then find that specific post in the thread. If this is the case only one item will be returned in "Page 1". Using a page number when calling with a reply may result in unexpected behavior. The parent postId as well as the parent page will be returned in `parent`. Note that if the reply happens to be on the first page the function will not know the true total number of pages and replace it with -1.
+
+Pages are returned in an object, even if there is only one page. The key of the object will be its page number, so remember to iterate as an object. For example:
+```javascript
+rbx.getForumPost(201983178).then(function (forum) {
+  var total = forum.totalPages;
+  for (var page in forum.pages) {
+    console.log('Page ' + page + ': ' + JSON.stringify(forum.pages[page], null, 2));
+  }
+  console.log('Total pages: ' + total);
+});
+```
+The posts in each page, however, are in an array starting from 0 and ending at 24 (each forum page has 25 posts).
+
+**Arguments**
+- postId (number)
+- _optional_ page (number/Array)
+
+**Returns**
+
+(Promise)
+- thread (Object)
+  - pages (Object)
+    - page (number): replies (Array)
+      - reply (Object)
+        - author (Object)
+          - userId (number)
+          - name (string)
+        - postId (number)
+        - date (Date)
+        - content (string)
+  - totalPages (number)
+  - parent (Object)
+    - _NOTE: Will only be present if the post was a reply_
+    - postId (number)
+    - page (number)
 
 [Back to the Top](#top)
 ***
