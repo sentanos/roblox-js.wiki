@@ -16,6 +16,7 @@
   - [getJoinRequests](#getjoinrequests)
   - [getProductInfo](#getproductinfo)
   - [getRankInGroup](#getrankingroup)
+  - [getRankNameInGroup](#getranknameingroup)
   - [getRole](#getrole)
   - [getRoles](#getroles)
   - [getRolesetInGroupWithJar](#getrolesetingroupwithjar)
@@ -248,6 +249,22 @@ Gets `rank` of user with `userId` in `group` and caches according to settings.
 
 (Promise)
 - rank (number)
+
+[Back to Top](#top)
+***
+
+### getRankNameInGroup
+##### group, userId
+Gets the rank `name` of user with `userId` in `group` and caches according to settings.
+
+**Arguments**
+- group (number)
+- userId (number)
+
+**Returns**
+
+(Promise)
+- name (string)
 
 [Back to Top](#top)
 ***
