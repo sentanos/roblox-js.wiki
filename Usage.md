@@ -41,6 +41,22 @@ rbx.login(options)
 });
 ```
 
+#### Events
+
+EventEmitter are returned by some functions in place of promises. All emitters have three main events: the `data` event, the `error` event, and the `close` event. The `data` event is emitted whenever a piece of data is received. You should also bind the `error` event, which emits if there is ever a request error during short polling (which is very possible when left on for a long time). If you do not bind an `error` event your script will stop working if there is ever an error for some reason. Finally, the `close` event is emitted if the event failed too many times: it stops the short poll and does not commit any more http requests. It can also be emitted if you want to end the stream yourself.
+
+In this example the script collects one single new forum reply and then closes the event:
+```javascript
+var onForumReply = rbx.onForumReply(forumId);
+onForumReply.on('data', function (post) {
+  console.log(post);
+  onForumReply.emit('close');
+});
+onForumReply.on('error', function (err) {
+  console.error(err.stack);
+});
+```
+
 #### Cookies
 
 There is a single global cookie jar stored in the module which will automatically be used if you don't specify a custom jar. If you only use the module with one user at a time this is the recommended method. The global cookie jar is stored in options. Example of retrieving it:
@@ -68,6 +84,10 @@ var jar = rbx.jar();
 ```
 
 Be aware that you must set something to refresh this token every once in a while: otherwise it will expire. Logging in every server restart and making a login interval of 1 day should be enough. The module does not check to make sure if you are logged in, you have to make sure of it yourself.
+
+#### Caches
+
+Many of the functions use simple caches in order to server requests faster. Cache time can be changed in settings.json. Cached items include XCSRF tokens and group roles: unless you change your group roles often the default cache settings should be fine. The cache works by saving request responses for a set amount of time (of course), but will refresh immediately if the item has expired. You may also set a time (or boolean) in which the item will serve an item based on the conditions above but silently refresh it if that has expired.
 
 #### Settings
 
