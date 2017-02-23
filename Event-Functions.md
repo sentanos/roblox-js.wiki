@@ -91,6 +91,7 @@ Fires when new posts are made onto the forum post with post ID `postId`.
     - parent (Object)
       - id (number)
       - page (number)
+      - subject (string)
 
 [Back to Top](#top)
 ***
