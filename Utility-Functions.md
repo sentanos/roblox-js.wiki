@@ -3,6 +3,7 @@
 </div>
 [](#top)
 - **Functions List**
+  - [changeRank](#changerank)
   - [clearSession](#clearsession)
   - [generalRequest](#generalrequest)
   - [getBlurb](#getblurb)
@@ -12,19 +13,47 @@
   - [getHash](#gethash)
   - [getIdFromUsername](#getidfromusername)
   - [getInputs](#getinputs)
+  - [getJoinRequests](#getjoinrequests)
   - [getProductInfo](#getproductinfo)
   - [getRankInGroup](#getrankingroup)
   - [getRole](#getrole)
   - [getRoles](#getroles)
   - [getRolesetInGroupWithJar](#getrolesetingroupwithjar)
   - [getSession](#getsession)
+  - [getShout](#getshout)
   - [getUsernameFromId](#getusernamefromid)
   - [getVerification](#getverification)
   - [getVerificationInputs](#getverificationinputs)
+  - [handleJoinRequestId](#handlejoinrequestid)
   - [http](#http)
-  - [jar](#jar-3)
+  - [jar](#jar)
   - [login](#login)
+  - [shortPoll](#shortpoll)
 
+***
+
+### changeRank
+##### group, target, change[, jar]
+Moves the user with userId `target` up or down the list of ranks in `group` by `change`. For example `changeRank(group, target, 1)` would promote the user 1 rank and `changeRank(group, target, -1)` would demote them down 1. Note that this simply follows the list, ignoring ambiguous ranks. The full `newRole` as well as the user's original `oldRole` is returned.
+
+**Arguments**
+- group (number)
+- target (number)
+- change (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+- roles (Object)
+  - newRole (Object)
+    - Name (string)
+    - Rank (number)
+    - ID (number)
+  - oldRole (Object)
+    - Name (string)
+    - Rank (number)
+    - ID (number)
+
+[Back to Top](#top)
 ***
 
 ### clearSession
@@ -35,18 +64,18 @@ Removes the `.ROBLOSECURITY` cookie from `jar`. Note that this does not return a
 - jar (CookieJar)
 
 **Returns**
-- session (String)
+- session (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### generalRequest
 ##### url, events[, http, ignoreCache, getBody, jar]
-Gets the verification inputs from `url` and sends a post request with data from `events`, returning the original body before the post request according to `getBody` and obeying the cache based on `ignoreCache`. Use `http` for custom request options; if url is contained, it will not replace the main url but the url used for getting verification tokens. This function is used for primitive site functions that involve ASP viewstates.
+Gets the verification inputs from `url` and sends a post request with data from `events`, returning the original body before the post request according to `getBody` and obeying the cache based on `ignoreCache`. Use `http` for custom request options for the post request; if url is contained, it will not replace the main url but the url used for getting verification tokens. This function is used for primitive site functions that involve ASP viewstates.
 
 **Arguments**
-- url (String)
-- events (object)
+- url (string)
+- events (Object)
 - _optional_ ignoreCache (boolean)
   - _default_ false
 - _optional_ getBody (boolean)
@@ -56,11 +85,11 @@ Gets the verification inputs from `url` and sends a post request with data from 
 **Returns**
 
 (Promise)
-- (object)
-  - res (object)
-  - body (String)
+- (Object)
+  - res (Object)
+  - body (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getBlurb
@@ -75,7 +104,7 @@ Gets the `blurb` of the user with the ID `userId`.
 (Promise)
 - blurb (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getCurrentUser
@@ -89,10 +118,10 @@ Gets the current user logged into `jar` and returns an `option` if specified or 
 **Returns**
 
 (Promise)
-- option (string) / options (object)
+- option (string) / options (Object)
   - `{"UserID":2470023,"UserName":"Froast","RobuxBalance":0,"TicketsBalance":0,"ThumbnailUrl":"http://t5.rbxcdn.com/60d4b74ae50199a7f887731cdf19d47a","IsAnyBuildersClubMember":false}`
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getForumError
@@ -108,7 +137,7 @@ Processes some forum-related 302 error and returns a corresponding message. The 
 (Promise)
 - (Error)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getGeneralToken
@@ -124,7 +153,7 @@ Gets a general X-CSRF-TOKEN for APIs that don't return it after failure. This us
 (Promise)
 - x-csrf-token (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getHash
@@ -138,7 +167,7 @@ Generates a unique hash for the given jar file `jar` or default if none is speci
 
 - hash (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getIdFromUsername
@@ -153,7 +182,7 @@ Gets the `id` of user with `username` and caches according to settings.
 (Promise)
 - id (number)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getInputs
@@ -166,10 +195,29 @@ Returns verification inputs on the page with the names in `find` - or all inputs
 
 **Returns**
 
-- inputs (object)
+- inputs (Object)
   - name (string): value (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
+***
+
+### getJoinRequests
+##### group[, jar]
+Gets the first page of join requests from `group`.
+
+**Arguments**
+- group (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+- requests (Array)
+  - request (Object)
+    - username (string)
+    - date (Date)
+    - requestId (number)
+
+[Back to Top](#top)
 ***
 
 ### getProductInfo
@@ -182,10 +230,10 @@ Gets `info` of `asset` and caches according to settings.
 **Returns**
 
 (Promise)
-- info (object)
+- info (Object)
   - `{ "AssetId":123456789, "ProductId":24870409, "Name":"Hat", "Description":"", "AssetTypeId":8, "Creator":{"Id":1,"Name":"ROBLOX"}, "IconImageAssetId":0, "Created":"2015-06-25T20:07:49.147Z", "Updated":"2015-07-11T20:07:51.863Z", "PriceInRobux":350, "PriceInTickets":null, "Sales":0, "IsNew":true, "IsForSale":true, "IsPublicDomain":false, "IsLimited":false, "IsLimitedUnique":false, "Remaining":null, "MinimumMembershipLevel":0, "ContentRatingTypeId":0 }`
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getRankInGroup
@@ -201,27 +249,28 @@ Gets `rank` of user with `userId` in `group` and caches according to settings.
 (Promise)
 - rank (number)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getRole
-##### roles, rank/name
-Returns role information of rank `rank`, which can be a single rank or an array of ranks, from a `roles` group role object (that can be retrieved from getRoles). If an array of ranks is inputted a parallel array of roles is returned. Alternatively, the name `name` of the role can be searched for, this should be used if there are "ambiguous roles" that have the same rank. If ambiguous roles cannot be resolved an error will be thrown.
+##### group/roles, rank/name/id
+Returns role information of rank `rank`, which can be a single rank or an array of ranks. The `roles` object can be passed in directly from the `getRoles` function or the `group` id can be given to retrieve it automatically. If an array of ranks is inputted a parallel array of roles is returned. Alternatively, the name `name` of the role can be searched for, this should be used if there are "ambiguous roles" that have the same rank. If ambiguous roles cannot be resolved an error will be thrown. The actual roleset `id` may be used as well.
 
 **Arguments**
-- roles (object)
+- roles (Object)
 - _either_ rank (number/array)
 - _or_ name (string/array)
-
+- _or_ id (number/array)
 
 **Returns**
 
-- role (object)
+(Promise)
+- role (Object)
   - ID (number)
   - Name (string)
   - Rank (number)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getRoles
@@ -234,12 +283,12 @@ Returns role information of a group with groupId `group` in the form `[{"ID":num
 **Returns**
 
 (Promise)
-- roles (object)
+- roles (Object)
   - ID (number)
   - Name (string)
   - Rank (number)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getRolesetInGroupWithJar
@@ -255,20 +304,41 @@ Gets the `roleset` of the logged in user in `group`.
 (Promise)
 - rolesetId (number)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getSession
-##### jar
-Gets the `.ROBLOSECURITY` session cookie from `jar`.
+##### [jar]
+Gets the `.ROBLOSECURITY` session cookie from `jar`, which is the default jar file if not specified.
 
 **Arguments**
-- jar (CookieJar)
+- _optional_ jar (CookieJar)
 
 **Returns**
-- session (String)
+- session (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
+***
+
+### getShout
+##### group[, jar]
+Gets the current shout in `group`. If there is no shout the promise is fulfilled but nothing is returned.
+
+**Arguments**
+- group (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+- shout (Object)
+  - message (string)
+  - author (Object)
+    - name (string)
+    - id (number)
+  - date (Date)
+
+[Back to Top](#top)
 ***
 
 ### getUsernameFromId
@@ -283,7 +353,7 @@ Gets `username` of user with `id` and caches according to settings.
 (Promise)
 - username (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getVerification
@@ -301,11 +371,11 @@ Gets verification inputs off of `url` using `jar` and caches them. If `getBody` 
 **Returns**
 
 (Promise)
-- response (object)
+- response (Object)
   - body: body (string)
   - inputs: name (string): value (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### getVerificationInputs
@@ -317,10 +387,27 @@ Gets verification inputs from `html`. Short for `getInputs(html,['__VIEWSTATE','
 
 **Returns**
 
-- inputs (object)
+- inputs (Object)
   - name (string): value (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
+***
+
+### handleJoinRequestId
+##### group, requestId, accept[, jar]
+Raw utility for handling join requests based on their unique `requestId`. If `accept` is true the user is accepted into `group`, otherwise they are denied.
+
+**Arguments**
+- group (number)
+- requestId (number)
+- accept (boolean)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
 ***
 
 ### http
@@ -329,14 +416,17 @@ Sends an http request to `url` with `options`. _Note that if jar is a key in the
 
 **Arguments**
 - url (string)
-- _optional_ options (object)
+- _optional_ options (Object)
+
+**Settings**
+- maxSockets (number)
 
 **Returns**
 
 (Promise)
 - body (string)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### jar
@@ -350,23 +440,49 @@ Creates a jar file based on `sessionOnly`. Normally you will not need this argum
 
 - jar (CookieJar)
 
-[Back to the Top](#top)
+[Back to Top](#top)
 ***
 
 ### login
 ##### username, password[, jar]
 Logs into `username` with `password` and stores their cookie in `jar`.
 
-*Arguments*
+**Arguments**
 - username (string)
 - password (string)
 - _optional_ jar (CookieJar)
 
-*Returns*
+**Returns**
 
 (Promise)
-- userInfo (object)
+- userInfo (Object)
   - userId (number)
 
-[Back to the Top](#top)
+[Back to Top](#top)
+***
+
+### shortPoll
+##### getLatest, delay[, timeout]
+This is the base for events that do not rely on true streams. The `getLatest` function receives some value that represents the latest version of something (eg. a date or unique ID) and determines if there is new information, every time it is fired it waits `delay` ms before being fired again. Every time it must return an object with the field `latest`, representing the latest value (which will not change if new information was not received), and an array `data` which has the new values (if there are multiple they each have their own index, if there is only one then it is by itself in the array). If `latest` is equal to -2, the returned data will be processed even if it is the initial run (which usually only establishes the latest value). If the return object has a true `repeat` value, the function latest will be run again immediately after. If `delay` is a string it will take the number from that string key in the `event` object of the settings.json file.
+
+When the function is first called it will initialize `getLatest` with the value -1 and then emit the `connect` event. Whenever data is received, it will emit the `data` event for each value. If the `close` event is emitted the function will no longer run. If an error occurs the `error` event will be emitted, the function will log a retry and after the number of max retries as specified by settings, it will emit the `close` event.
+
+The `getLatest` function will be marked as failed if it does not resolve within `timeout` ms (which can be disabled if timeout is negative). If getLatest fails for any reason (including timeout) it will be retried `maxRetries` times before stopping.
+
+**Arguments**
+- getLatest (function)
+- delay (string/number)
+- _optional_ timeout (number)
+  - _Defaults to the timeout setting_
+
+**Settings**
+- event
+  - maxRetries (number)
+  - timeout (number)
+
+**Returns**
+
+(EventEmitter)
+
+[Back to Top](#top)
 ***
