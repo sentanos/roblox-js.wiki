@@ -208,7 +208,7 @@ Fires when there is a shout in the group with groupId `group`. If the shout was 
 - data
   - shout (Object)
     - message (string)
-    - poster (Object)
+    - author (Object)
       - name (string)
       - userId (number)
     - date (Date)
