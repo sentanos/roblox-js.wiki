@@ -472,8 +472,6 @@ Logs into `username` with `password` and stores their cookie in `jar`.
 **Returns**
 
 (Promise)
-- userInfo (Object)
-  - userId (number)
 
 [Back to Top](#top)
 ***
