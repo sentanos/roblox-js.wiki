@@ -1,6 +1,7 @@
 <div align="center">
-  <h2 align="right">Utility Functions – roblox-js Wiki</h1>
+  <h2 align="right">Utility Functions – roblox-js Wiki</h2>
 </div>
+
 [](#top)
 - **Functions List**
   - [changeRank](#changerank)
