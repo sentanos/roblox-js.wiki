@@ -15,8 +15,8 @@ Example:
 var rbx = require('roblox-js');
 
 rbx.login('shedletsky', 'hunter2')
-.then(function (info) {
-  console.log('Logged in with ID ' + info.userId)
+.then(function () {
+  console.log('Logged in')
 })
 .catch(function (err) {
   console.error(err.stack);
@@ -33,8 +33,8 @@ var options = {
 }
 
 rbx.login(options)
-.then(function (info) {
-  console.log('Logged in with ID ' + info.userId)
+.then(function () {
+  console.log('Logged in')
 })
 .catch(function (err) {
   console.error(err.stack);
