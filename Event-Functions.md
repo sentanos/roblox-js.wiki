@@ -84,6 +84,8 @@ Fires when new posts are made onto the forum post with post ID `postId`.
       - id (number)
       - name (string)
       - joinDate (Date)
+      - online (boolean)
+      - tag (string)
       - postCount (number)
     - postId (number)
     - date (Date)
@@ -217,8 +219,8 @@ Fires when there is a shout in the group with groupId `group`. If the shout was 
 ***
 
 ### onWallPost
-##### group[, jar]
-Fires when there is a new wall post in the group with groupId `group`.
+##### group[, view, jar]
+Fires when there is a new wall post in the group with groupId `group`. If `view` is enabled the wall posts viewstate will be returned in `view`, otherwise it will not be present.
 
 **Arguments**
 - group (number)
@@ -235,6 +237,11 @@ Fires when there is a new wall post in the group with groupId `group`.
       - name (String)
     - date (Date)
     - id (number)
+    - view (Object)
+      - `__VIEWSTATE` (string)
+      - `__VIEWSTATEGENERATOR` (string)
+      - `__EVENTVALIDATION` (string)
+      - `__RequestVerificationToken` (string)
 
 [Back to Top](#top)
 ***

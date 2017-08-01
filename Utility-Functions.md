@@ -3,9 +3,14 @@
 </div>
 [](#top)
 - **Functions List**
+  - [acceptFriendRequest](#acceptfriendrequest)
+  - [block](#block)
   - [changeRank](#changerank)
   - [clearSession](#clearsession)
+  - [declineFriendRequest](#declinefriendrequest)
+  - [follow](#follow)
   - [generalRequest](#generalrequest)
+  - [getAction](#getaction)
   - [getBlurb](#getblurb)
   - [getCurrentUser](#getcurrentuser)
   - [getForumError](#getforumerror)
@@ -20,17 +25,56 @@
   - [getRole](#getrole)
   - [getRoles](#getroles)
   - [getRolesetInGroupWithJar](#getrolesetingroupwithjar)
+  - [getSenderUserId](#getsenderuserid)
   - [getSession](#getsession)
   - [getShout](#getshout)
+  - [getStatus](#getstatus)
   - [getUsernameFromId](#getusernamefromid)
   - [getVerification](#getverification)
   - [getVerificationInputs](#getverificationinputs)
+  - [getWallPost](#getwallpost)
   - [handleJoinRequestId](#handlejoinrequestid)
   - [http](#http)
   - [jar](#jar)
+  - [joinGroup](#joingroup)
+  - [leaveGroup](#leavegroup)
   - [login](#login)
+  - [removeFriend](#removefriend)
+  - [sendFriendRequest](#sendfriendrequest)
   - [shortPoll](#shortpoll)
+  - [unblock](#unblock)
+  - [unfollow](#unfollow)
 
+***
+
+### acceptFriendRequest
+##### userId[, jar]
+Accepts friend requests from `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
+***
+
+### block
+##### userId[, jar]
+Blocks the user with `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
 ***
 
 ### changeRank
@@ -44,6 +88,8 @@ Moves the user with userId `target` up or down the list of ranks in `group` by `
 - _optional_ jar (CookieJar)
 
 **Returns**
+
+(Promise)
 - roles (Object)
   - newRole (Object)
     - Name (string)
@@ -65,7 +111,39 @@ Removes the `.ROBLOSECURITY` cookie from `jar`. Note that this does not return a
 - jar (CookieJar)
 
 **Returns**
+
+(Promise)
 - session (string)
+
+[Back to Top](#top)
+***
+
+### declineFriendRequest
+##### userId[, jar]
+Declines friend requests from `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
+***
+
+### follow
+##### userId[, jar]
+Follows the user with `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
 
 [Back to Top](#top)
 ***
@@ -89,6 +167,22 @@ Gets the verification inputs from `url` and sends a post request with data from 
 - (Object)
   - res (Object)
   - body (string)
+
+[Back to Top](#top)
+***
+
+### getAction
+##### row
+Gets the action row for audit log text. Current supported types are: change rank, delete post, and change group status (shouts).
+
+**Arguments**
+- row (string)
+
+**Returns**
+
+- action (Object)
+  - target (id)
+  - params (Array)
 
 [Back to Top](#top)
 ***
@@ -324,6 +418,21 @@ Gets the `roleset` of the logged in user in `group`.
 [Back to Top](#top)
 ***
 
+### getSenderUserId
+##### [jar]
+Gets the user ID of the current logged in user and caches it permanently. This is needed for some functions.
+
+**Arguments**
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+- userId (number)
+
+[Back to Top](#top)
+***
+
 ### getSession
 ##### [jar]
 Gets the `.ROBLOSECURITY` session cookie from `jar`, which is the default jar file if not specified.
@@ -358,6 +467,21 @@ Gets the current shout in `group`. If there is no shout the promise is fulfilled
 [Back to Top](#top)
 ***
 
+### getStatus
+##### userId
+Gets the `status` message of the user with the ID `userId`.
+
+**Arguments**
+- userId (number)
+
+**Returns**
+
+(Promise)
+- status (string)
+
+[Back to Top](#top)
+***
+
 ### getUsernameFromId
 ##### id
 Gets `username` of user with `id` and caches according to settings.
@@ -375,7 +499,7 @@ Gets `username` of user with `id` and caches according to settings.
 
 ### getVerification
 ##### url[, ignoreCache, getBody, jar]
-Gets verification inputs off of `url` using `jar` and caches them. If `getBody` is true, the body and inputs will both be returned in an object. If `ignoreCache` is enabled, the resulting tokens will not be cached.
+Gets verification inputs off of `url` using `jar` and caches them. If `getBody` is true, the body and inputs will both be returned in an object. The `header` is the value of the `__RequestVerificationToken` cookie if it exists. If `ignoreCache` is enabled, the resulting tokens will not be cached.
 
 **Arguments**
 - url (string)
@@ -389,23 +513,54 @@ Gets verification inputs off of `url` using `jar` and caches them. If `getBody` 
 
 (Promise)
 - response (Object)
-  - body: body (string)
+  - _optional_ body: body (string)
   - inputs: name (string): value (string)
+  - header (string)
 
 [Back to Top](#top)
 ***
 
 ### getVerificationInputs
-##### html
-Gets verification inputs from `html`. Short for `getInputs(html,['__VIEWSTATE','__VIEWSTATEGENERATOR','__EVENTVALIDATION, '__RequestVerificationToken']')`. Typically used for ROBLOX requests working with ASP.NET.
+##### html/selector
+Gets verification inputs from `html`. Short for `getInputs(html,['__VIEWSTATE','__VIEWSTATEGENERATOR','__EVENTVALIDATION, '__RequestVerificationToken']')`. Typically used for ROBLOX requests working with ASP.NET. If you have already loaded html with a parser you can pass the `selector` directly.
 
 **Arguments**
 - html (string)
+- _or_ selector (function)
 
 **Returns**
 
 - inputs (Object)
   - name (string): value (string)
+
+[Back to Top](#top)
+***
+
+### getWallPost
+##### group, id[, page, view, jar]
+Gets the post with `id`. If `view` is true `view` information will be returned, which can be used to do actions on the post. If `page` is known it can be given to speed up the request, otherwise it will be found automatically using a binary search.
+
+**Arguments**
+- group (number)
+- _optional_ id (number)
+- _optional_ page (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+- post (Object)
+  - content (string)
+  - author (Object)
+    - id (number)
+    - name (string)
+  - date (Date)
+  - id (number)
+  - parent (Object)
+    - page (number)
+    - index (number)
+  - view (Object)
+- totalPages (number)
 
 [Back to Top](#top)
 ***
@@ -428,15 +583,14 @@ Raw utility for handling join requests based on their unique `requestId`. If `ac
 ***
 
 ### http
-##### url[, options]
-Sends an http request to `url` with `options`. _Note that if jar is a key in the options object but is still null, the default jar will be used_
+##### url[, options, ignoreLoginError]
+Sends an http request to `url` with `options`. If `ignoreLoginError` is true the function will not error when the user is redirected to the ROBLOX login page, otherwise it will as detection for failed logins and preventing further errors. The custom option `verification` adds the token to the cookies as `__RequestVerificationToken`. _Note that if jar is a key in the options object but is still null, the default jar will be used_
 
 **Arguments**
 - url (string)
 - _optional_ options (Object)
-
-**Settings**
-- maxSockets (number)
+  - _optional_ verification (string)
+- _optional_ ignoreLoginError (boolean)
 
 **Returns**
 
@@ -460,6 +614,36 @@ Creates a jar file based on `sessionOnly`. Normally you will not need this argum
 [Back to Top](#top)
 ***
 
+### joinGroup
+##### group[, useCache, jar]
+Joins the group with id `group`. Unless `useCache` is enabled the function will not cache because errors will occur if joining or leaving the same group multiple times, you can enable it if you are only joining or leaving a group once or many differenct groups once.
+
+**Arguments**
+- group (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
+***
+
+### leaveGroup
+##### group[, jar]
+Leaves the group with id `group`. Unless `useCache` is enabled the function will not cache because errors will occur if joining or leaving the same group multiple times, you can enable it if you are only joining or leaving a group once or many differenct groups once.
+
+**Arguments**
+- group (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
+***
+
 ### login
 ##### username, password[, jar]
 Logs into `username` with `password` and stores their cookie in `jar`.
@@ -474,6 +658,36 @@ Logs into `username` with `password` and stores their cookie in `jar`.
 (Promise)
 - userInfo (Object)
   - userId (number)
+
+[Back to Top](#top)
+***
+
+### removeFriend
+##### userId[, jar]
+Removes friends with `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
+***
+
+### sendFriendRequest
+##### userId[, jar]
+Sends a friend request to `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
 
 [Back to Top](#top)
 ***
@@ -500,6 +714,36 @@ The `getLatest` function will be marked as failed if it does not resolve within 
 **Returns**
 
 (EventEmitter)
+
+[Back to Top](#top)
+***
+
+### unblock
+##### userId[, jar]
+Unblocks the user with `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
+
+[Back to Top](#top)
+***
+
+### unfollow
+##### userId[, jar]
+Unfollows the user with `userId`.
+
+**Arguments**
+- userId (number)
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(Promise)
 
 [Back to Top](#top)
 ***
