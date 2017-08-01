@@ -5,6 +5,7 @@
 - **Functions List**
   - [onForumPost](#onforumpost)
   - [onForumReply](#onforumreply)
+  - [onFriendRequest](#onfriendrequest)
   - [onJoinRequestHandle](#onjoinrequesthandle)
   - [onMessage](#onmessage)
   - [onNotification](#onnotification)
@@ -94,6 +95,22 @@ Fires when new posts are made onto the forum post with post ID `postId`.
       - id (number)
       - page (number)
       - subject (string)
+
+[Back to Top](#top)
+***
+
+### onFriendRequest
+##### [jar]
+Fires when new friend requests are received.
+
+**Arguments**
+- _optional_ jar (CookieJar)
+
+**Returns**
+
+(EventEmitter)
+- data
+  - userId (number)
 
 [Back to Top](#top)
 ***
