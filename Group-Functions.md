@@ -372,6 +372,7 @@ Gets the first page of join requests from `group`.
 
 **Returns**
 
+(Promise)
 - requests (Array)
   - request (Object)
     - username (string)
