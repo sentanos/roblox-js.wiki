@@ -393,10 +393,10 @@ The `getStatus` function is returned as a property of the promise and returns th
 
 **Arguments**
 - group (number)
-- _either_ rank (number)
-- _or_ roleset (number)
-- _or_ name (string)
-- _optional_ page (number)
+- _either_ rank (number/Array)
+- _or_ roleset (number/Array)
+- _or_ name (string/Array)
+- _optional_ page (number/Array)
 
 **Returns**
 
@@ -415,8 +415,13 @@ The `getStatus` function is returned as a property of the promise and returns th
         - page (number)
         - rankIndex (number)
       - index (number)
-  - total (number)
-    - Total number of players in the rank(s). If none was specified this is the total number of players in the group from the member counter.
+  - totalPages (Array)
+    _Contains the total number of pages for each individual role._
+    - role (Object)
+      - Rank (number)
+      - ID (number)
+      - Name (string)
+    - total (number)
 
 [Back to Top](#top)
 ***
@@ -459,9 +464,9 @@ Returns role information of rank `rank`, which can be a single rank or an array 
 
 **Arguments**
 - roles (Object)
-- _either_ rank (number/array)
-- _or_ name (string/array)
-- _or_ id (number/array)
+- _either_ rank (number/Array)
+- _or_ name (string/Array)
+- _or_ id (number/Array)
 
 **Returns**
 
