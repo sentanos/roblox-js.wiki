@@ -672,6 +672,28 @@ Fires when there is a shout in the group with groupId `group`. If the shout was 
       - userId (number)
     - date (Date)
 
+**Example**
+
+To get a shout update on a group and log it to console:
+
+```javascript
+let GroupID = 123456;
+
+rbx.login({username: "USERNAME", password: "PASSWORD"}).then((success) => {
+    let onShout = rbx.onShout(GroupID);
+            onShout.on('data', function(post) {
+                console.log(post.message)
+            }
+        );
+onShout.on('error', function (err) {
+    console.error(err.stack);
+});
+    console.log('Logged in.');
+    }).catch((unhandledRejection) => {console.log(err.stack);
+});
+```
+
+
 [Back to Top](#top)
 ***
 
