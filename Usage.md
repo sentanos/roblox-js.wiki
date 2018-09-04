@@ -101,4 +101,4 @@ rbx.settings.cache.XCSRF.expire = 60;
 rbx.options.init();
 ```
 
-More examples of usage are available on the [roblox-js-server](https://github.com/sentanos/roblox-js-server) repository.
+More examples of usage are available on the [roblox-js-server](#https://github.com/sentanos/roblox-js-server) repository.
